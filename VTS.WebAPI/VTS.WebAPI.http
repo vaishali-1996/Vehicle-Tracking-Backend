@@ -1,0 +1,6 @@
+@VTS.WebAPI_HostAddress = http://localhost:5253
+
+GET {{VTS.WebAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
