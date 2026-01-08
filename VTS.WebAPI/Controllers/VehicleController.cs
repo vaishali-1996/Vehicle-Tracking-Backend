@@ -27,16 +27,19 @@ namespace VTS.WebApi.Controllers
         [HttpPost]
         public async Task<IActionResult> CreateVehicle(Vehicle vehicle)
         {
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
+
             _context.Vehicles.Add(vehicle);
             await _context.SaveChangesAsync();
             return Ok(vehicle);
         }
 
         // 2️⃣ Update Vehicle
-        [HttpPut("{vehicleNumber}")]
-        public async Task<IActionResult> UpdateVehicle(string vehicleNumber, Vehicle vehicle)
+        [HttpPut("{vehicleID}")]
+        public async Task<IActionResult> UpdateVehicle(int vehicleID, Vehicle vehicle)
         {
-            if (vehicleNumber != vehicle.VehicleNumber)
+            if (vehicleID != vehicle.VehicleID)
                 return BadRequest();
 
             _context.Entry(vehicle).State = EntityState.Modified;
